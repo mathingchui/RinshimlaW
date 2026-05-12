@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Rinshimla 🥹</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blush: #f7e8ec; --blush-mid: #eec8d4; --rose: #c0697e; --rose-dark: #8c3e52;
+    --cream: #fdf7f4; --ivory: #faf4ef; --text-dark: #2a1a1f; --text-muted: #8a6670;
+    --gold: #c9a96e; --gold-light: #e8d5b0;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--ivory); color: var(--text-dark); overflow-x: hidden; cursor: none; }
+
+  /* CURSORS */
+  .cursor-dot { width:8px; height:8px; background:var(--rose); border-radius:50%; position:fixed; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); }
+  .cursor-ring { width:32px; height:32px; border:1px solid var(--rose); border-radius:50%; position:fixed; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:left 0.12s ease,top 0.12s ease,width 0.2s,height 0.2s,opacity 0.2s; opacity:0.5; }
+  .cursor-ring.hovered { width:50px; height:50px; opacity:0.2; }
+  .sparkle { position:fixed; pointer-events:none; z-index:9997; border-radius:50%; animation:sparkle-fade 0.6s ease forwards; }
+  @keyframes sparkle-fade { 0%{opacity:0.8;transform:scale(1) translateY(0);} 100%{opacity:0;transform:scale(0.2) translateY(-12px);} }
+
+  /* PETALS */
+  .petal { position:absolute; pointer-events:none; animation:petalFall linear infinite; opacity:0; }
+  @keyframes petalFall { 0%{transform:translateY(-20px) rotate(0deg);opacity:0;} 10%{opacity:0.6;} 90%{opacity:0.3;} 100%{transform:translateY(110vh) rotate(360deg);opacity:0;} }
+
+  /* MUSIC PLAYER */
+  .music-player { position:fixed; bottom:2rem; right:2rem; z-index:1000; display:flex; align-items:center; gap:10px; background:rgba(253,247,244,0.92); backdrop-filter:blur(12px); border:1px solid var(--blush-mid); border-radius:100px; padding:10px 18px 10px 12px; box-shadow:0 4px 24px rgba(192,105,126,0.12); transition:all 0.3s ease; cursor:none; }
+  .music-player:hover { box-shadow:0 6px 32px rgba(192,105,126,0.22); transform:translateY(-2px); }
+  .music-btn { width:32px; height:32px; border-radius:50%; background:var(--rose); border:none; display:flex; align-items:center; justify-content:center; cursor:none; transition:transform 0.15s,background 0.2s; flex-shrink:0; }
+  .music-btn:hover { transform:scale(1.1); background:var(--rose-dark); }
+  .music-btn svg { width:12px; height:12px; fill:white; }
+  .music-info { display:flex; flex-direction:column; gap:1px; }
+  .music-title { font-size:11px; font-weight:500; color:var(--text-dark); letter-spacing:0.05em; white-space:nowrap; }
+  .music-sub { font-size:10px; color:var(--text-muted); letter-spacing:0.08em; }
+  .music-bars { display:flex; align-items:flex-end; gap:2px; height:14px; margin-left:4px; }
+  .music-bars span { display:block; width:3px; background:var(--rose); border-radius:2px; opacity:0.5; }
+  .music-bars span:nth-child(1){height:6px; animation:bar 0.9s ease-in-out infinite;}
+  .music-bars span:nth-child(2){height:12px;animation:bar 0.7s ease-in-out 0.1s infinite;}
+  .music-bars span:nth-child(3){height:8px; animation:bar 1.1s ease-in-out 0.2s infinite;}
+  .music-bars span:nth-child(4){height:10px;animation:bar 0.8s ease-in-out 0.15s infinite;}
+  .music-bars.paused span { animation-play-state:paused; }
+  @keyframes bar { 0%,100%{transform:scaleY(0.4);} 50%{transform:scaleY(1);} }
+
+  /* HERO */
+  .hero { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:4rem 2rem; position:relative; overflow:hidden; background:var(--cream); }
+  .hero::before { content:''; position:absolute; top:-120px; right:-120px; width:500px; height:500px; border-radius:50%; background:radial-gradient(circle,#f2d4dc 0%,transparent 70%); opacity:0.6; pointer-events:none; }
+  .hero::after  { content:''; position:absolute; bottom:-80px; left:-80px; width:400px; height:400px; border-radius:50%; background:radial-gradient(circle,#e8d5b0 0%,transparent 70%); opacity:0.4; pointer-events:none; }
+  .hero-tag { font-size:11px; font-weight:500; letter-spacing:0.25em; text-transform:uppercase; color:var(--rose); background:var(--blush); padding:6px 18px; border-radius:100px; margin-bottom:2rem; opacity:0; animation:fadeUp 0.8s ease 0.2s forwards; }
+  .hero-name { font-family:'Cormorant Garamond',serif; font-size:clamp(4rem,12vw,9rem); font-weight:300; line-height:0.9; letter-spacing:-0.02em; color:var(--text-dark); opacity:0; animation:fadeUp 1s ease 0.4s forwards; }
+  .hero-name em { font-style:italic; color:var(--rose); }
+  .hero-sub { font-family:'Cormorant Garamond',serif; font-size:clamp(1.2rem,3vw,1.6rem); font-weight:300; font-style:italic; color:var(--text-muted); margin-top:1.5rem; max-width:480px; line-height:1.6; opacity:0; animation:fadeUp 1s ease 0.8s forwards; min-height:2.2em; }
+  .type-cursor { display:inline-block; width:2px; height:0.9em; background:var(--rose); margin-left:2px; vertical-align:middle; animation:blink 0.9s step-end infinite; }
+  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0;} }
+  .hero-scroll { position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px; opacity:0; animation:fadeUp 1s ease 1.4s forwards; }
+  .hero-scroll span { font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--text-muted); }
+  .scroll-line { width:1px; height:40px; background:linear-gradient(to bottom,var(--rose),transparent); animation:scrollPulse 2s ease-in-out infinite; }
+
+  /* SHARED */
+  .label { font-size:10px; font-weight:500; letter-spacing:0.3em; text-transform:uppercase; color:var(--rose); margin-bottom:1rem; }
+  .section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,5vw,3.8rem); font-weight:300; line-height:1.1; color:var(--text-dark); margin-bottom:2rem; }
+  .section-title em { font-style:italic; color:var(--rose); }
+
+  /* CRYBABY */
+  .crybaby-section { background:var(--cream); padding:8rem 2rem; position:relative; overflow:hidden; }
+  .crybaby-inner { max-width:900px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+  .crybaby-text .label { margin-bottom:1.2rem; }
+  .crybaby-title { font-family:'Cormorant Garamond',serif; font-size:clamp(2.5rem,6vw,4.5rem); font-weight:300; line-height:1; margin-bottom:1.5rem; }
+  .crybaby-title em { font-style:italic; color:var(--rose); }
+  .crybaby-body { font-size:15px; font-weight:300; line-height:1.9; color:var(--text-muted); max-width:380px; }
+  .crybaby-body strong { color:var(--rose); font-weight:500; }
+  .tear-counter { margin-top:2.5rem; display:flex; align-items:center; gap:1rem; cursor:none; }
+  .tear-counter .number { font-family:'Cormorant Garamond',serif; font-size:5rem; font-weight:300; color:var(--text-dark); line-height:1; transition:color 0.3s,transform 0.3s; user-select:none; }
+  .tear-counter:hover .number { color:var(--rose); transform:scale(1.06); }
+  .tear-counter .unit { font-size:12px; letter-spacing:0.15em; text-transform:uppercase; color:var(--text-muted); line-height:1.5; }
+  .confetti { position:fixed; width:8px; height:8px; border-radius:2px; pointer-events:none; z-index:9996; animation:confettiFall 1.4s ease forwards; }
+  @keyframes confettiFall { 0%{opacity:1;transform:translateY(0) rotate(0deg) scale(1);} 100%{opacity:0;transform:translateY(180px) rotate(720deg) scale(0.2);} }
+
+  /* PHOTOS */
+  .photos-section { padding:6rem 2rem; max-width:1000px; margin:0 auto; }
+  .photos-header { text-align:center; margin-bottom:4rem; }
+  .photos-grid { display:grid; grid-template-columns:1.2fr 0.8fr; grid-template-rows:auto auto; gap:1.2rem; }
+  .photo-frame { background:var(--blush); border-radius:6px; overflow:hidden; position:relative; transition:transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94); }
+  .photo-frame:hover { transform:scale(1.015); }
+  .photo-frame:hover .photo-caption { opacity:1; }
+  .photo-frame.tall { grid-row:1/3; min-height:520px; }
+  .photo-frame.short { min-height:240px; }
+  .photo-frame img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94); }
+  .photo-frame:hover img { transform:scale(1.04); }
+  .photo-caption { position:absolute; bottom:0; left:0; right:0; padding:1.5rem 1.2rem 1rem; background:linear-gradient(to top,rgba(42,26,31,0.55),transparent); font-size:12px; letter-spacing:0.1em; color:rgba(255,255,255,0.9); text-transform:uppercase; opacity:0.6; transition:opacity 0.3s ease; }
+
+  /* QUOTE BAND */
+  .quote-band { background:var(--blush); padding:5rem 2rem; text-align:center; position:relative; overflow:hidden; }
+  .quote-band::before { content:'\275D'; position:absolute; top:-1rem; left:50%; transform:translateX(-50%); font-size:10rem; color:var(--blush-mid); opacity:0.5; pointer-events:none; font-family:Georgia,serif; }
+  .quote-text { font-family:'Cormorant Garamond',serif; font-size:clamp(1.5rem,3.5vw,2.4rem); font-weight:300; font-style:italic; color:var(--rose-dark); max-width:700px; margin:0 auto; line-height:1.55; position:relative; }
+  .quote-attr { margin-top:1.5rem; font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:var(--text-muted); }
+
+  /* REASONS */
+  .reasons-section { background:var(--text-dark); padding:8rem 2rem; position:relative; overflow:hidden; }
+  .reasons-section::before { content:'\201C'; position:absolute; top:-2rem; left:2rem; font-family:'Cormorant Garamond',serif; font-size:25rem; color:rgba(255,255,255,0.03); line-height:1; pointer-events:none; }
+  .reasons-inner { max-width:800px; margin:0 auto; }
+  .reasons-inner .label { color:var(--blush-mid); }
+  .reasons-title { font-family:'Cormorant Garamond',serif; font-size:clamp(2.5rem,6vw,4rem); font-weight:300; color:white; margin-bottom:3.5rem; line-height:1.1; }
+  .reasons-title em { font-style:italic; color:var(--blush-mid); }
+  .reasons-list { display:flex; flex-direction:column; }
+  .reason-item { display:grid; grid-template-columns:60px 1fr; align-items:start; gap:1.5rem; padding:2rem 0; border-bottom:1px solid rgba(255,255,255,0.07); transition:all 0.35s ease; }
+  .reason-item:last-child { border-bottom:none; }
+  .reason-item:hover { padding-left:8px; }
+  .reason-item:hover .reason-num { color:var(--blush-mid); }
+  .reason-num { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-style:italic; color:rgba(255,255,255,0.2); padding-top:4px; transition:color 0.3s ease; }
+  .reason-text { font-family:'Cormorant Garamond',serif; font-size:clamp(1.3rem,3vw,1.8rem); font-weight:300; color:rgba(255,255,255,0.85); line-height:1.4; }
+  .reason-text em { font-style:italic; color:var(--blush-mid); }
+  .reason-item:nth-child(1){transition-delay:0s;}
+  .reason-item:nth-child(2){transition-delay:0.1s;}
+  .reason-item:nth-child(3){transition-delay:0.2s;}
+  .reason-item:nth-child(4){transition-delay:0.3s;}
+  .reason-item:nth-child(5){transition-delay:0.4s;}
+
+  /* CLOSER */
+  .closer { padding:10rem 2rem 8rem; text-align:center; position:relative; overflow:hidden; background:var(--cream); }
+  .closer::before { content:''; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:600px; height:600px; border-radius:50%; background:radial-gradient(circle,#f2d4dc 0%,transparent 65%); opacity:0.35; pointer-events:none; }
+  .closer-title { font-family:'Cormorant Garamond',serif; font-size:clamp(3rem,8vw,6.5rem); font-weight:300; line-height:0.95; margin-bottom:2.5rem; position:relative; }
+  .closer-title em { font-style:italic; color:var(--rose); display:block; }
+  .closer-body { font-size:15px; font-weight:300; color:var(--text-muted); max-width:460px; margin:0 auto 3rem; line-height:1.9; }
+  .closer-body strong { color:var(--text-dark); font-weight:500; }
+  .sig { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-style:italic; color:var(--rose); margin-top:3rem; opacity:0.8; }
+
+  /* DIVIDER */
+  .divider { display:flex; align-items:center; justify-content:center; gap:1rem; padding:2rem 0; }
+  .divider-line { width:80px; height:1px; background:var(--blush-mid); }
+  .divider-dot { width:5px; height:5px; border-radius:50%; background:var(--rose); opacity:0.4; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px);} to{opacity:1;transform:translateY(0);} }
+  @keyframes scrollPulse { 0%,100%{opacity:0.4;transform:scaleY(1);} 50%{opacity:1;transform:scaleY(1.1);} }
+  .reveal { opacity:0; transform:translateY(30px); transition:opacity 0.9s ease,transform 0.9s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* RESPONSIVE */
+  @media(max-width:700px){
+    .crybaby-inner{grid-template-columns:1fr;gap:2rem;}
+    .photos-grid{grid-template-columns:1fr;}
+    .photo-frame.tall{grid-row:auto;min-height:320px;}
+    .photo-frame.short{min-height:240px;}
+    .music-player{bottom:1rem;right:1rem;}
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- MUSIC PLAYER — put song.mp3 in the same folder -->
+<div class="music-player" id="musicPlayer">
+  <button class="music-btn" id="musicBtn" aria-label="Play/pause">
+    <svg id="playIcon" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+    <svg id="pauseIcon" viewBox="0 0 24 24" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+  </button>
+  <div class="music-info">
+    <span class="music-title">your song ♪</span>
+    <span class="music-sub">press to play</span>
+  </div>
+  <div class="music-bars paused" id="musicBars">
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <audio id="audio" loop><source src="song.mp3" type="audio/mpeg"></audio>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-tag">made just for you</div>
+  <h1 class="hero-name">Rin<em>shimla</em></h1>
+  <p class="hero-sub" id="heroSub"><span class="type-cursor"></span></p>
+  <div class="hero-scroll">
+    <span>scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- CRYBABY INTRO -->
+<section class="crybaby-section">
+  <div class="crybaby-inner">
+    <div class="crybaby-text reveal">
+      <p class="label">a little tribute</p>
+      <h2 class="crybaby-title">The world's<br><em>prettiest</em><br>crybaby</h2>
+      <p class="crybaby-body">
+        You cry at movies. You cry at songs. You probably cried reading something yesterday. And somehow — every single time — it just makes you <strong>more beautiful</strong>, not less.<br><br>
+        This page exists because someone noticed. Someone always notices you, Rinshimla.
+      </p>
+      <div class="tear-counter" id="tearCounter" title="click me 🥹">
+        <span class="number">∞</span>
+        <span class="unit">tears shed<br>beautifully</span>
+      </div>
+    </div>
+    <div class="photo-frame tall reveal" style="transition-delay:0.2s">
+      <img src="chapmer3.jpeg" alt="Rinshimla" style="width:100%;height:100%;object-fit:cover;display:block;">
+      <div class="photo-caption">her ✦</div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-dot"></div>
+  <div class="divider-dot" style="opacity:0.6"></div>
+  <div class="divider-dot"></div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- PHOTOS -->
+<section class="photos-section">
+  <div class="photos-header reveal">
+    <p class="label">a few favourites</p>
+    <h2 class="section-title">Moments that<br><em>prove it</em></h2>
+  </div>
+  <div class="photos-grid">
+    <div class="photo-frame short reveal">
+      <img src="chapmer2.jpeg" alt="Rinshimla" style="width:100%;height:100%;object-fit:cover;display:block;">
+      <div class="photo-caption">still her ✦</div>
+    </div>
+    <div class="photo-frame short reveal" style="transition-delay:0.15s">
+      <img src="chapmer1.jpeg" alt="Rinshimla" style="width:100%;height:100%;object-fit:cover;display:block;">
+      <div class="photo-caption">always her ✦</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE BAND -->
+<section class="quote-band">
+  <p class="quote-text reveal">
+    "The most beautiful people are those who have known defeat, known suffering — and have found their way out. They have an appreciation and a sensitivity that fills them with compassion."
+  </p>
+  <p class="quote-attr reveal" style="transition-delay:0.2s">— Elisabeth Kübler-Ross &nbsp;✦&nbsp; kind of describes you</p>
+</section>
+
+<!-- REASONS -->
+<section class="reasons-section">
+  <div class="reasons-inner">
+    <p class="label reveal">why you're unforgettable</p>
+    <h2 class="reasons-title reveal">Things about<br>Rinshimla that<br><em>live rent-free</em></h2>
+    <div class="reasons-list">
+      <div class="reason-item reveal">
+        <span class="reason-num">i.</span>
+        <p class="reason-text">That smile — the one that appears right before the tears. It gives everything away.</p>
+      </div>
+      <div class="reason-item reveal">
+        <span class="reason-num">ii.</span>
+        <p class="reason-text">The way you feel things <em>fully</em>. Not halfway. All the way. It's rare.</p>
+      </div>
+      <div class="reason-item reveal">
+        <span class="reason-num">iii.</span>
+        <p class="reason-text">Those eyes — they're too honest. They always say what your mouth doesn't.</p>
+      </div>
+      <div class="reason-item reveal">
+        <span class="reason-num">iv.</span>
+        <p class="reason-text">The fact that you cry means you <em>care</em>. And caring like that? That's a superpower.</p>
+      </div>
+      <div class="reason-item reveal">
+        <span class="reason-num">v.</span>
+        <p class="reason-text">You make every room feel a little more real just by being in it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSER -->
+<section class="closer">
+  <p class="label reveal">and finally —</p>
+  <h2 class="closer-title reveal">Keep being<br><em>exactly this.</em></h2>
+  <p class="closer-body reveal">
+    The tears, the smile, the eyes — all of it. Someone made this entire page just to remind you — you are <strong>so much</strong> to notice.<br><br>
+    Stay soft, Rinshimla. It looks good on you.
+  </p>
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-dot"></div>
+    <div class="divider-dot" style="opacity:0.6"></div>
+    <div class="divider-dot"></div>
+    <div class="divider-line"></div>
+  </div>
+  <p class="sig reveal">— you know who 🥹</p>
+</section>
+
+<script>
+  /* CURSOR */
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    dot.style.left  = e.clientX + 'px';
+    dot.style.top   = e.clientY + 'px';
+    ring.style.left = e.clientX + 'px';
+    ring.style.top  = e.clientY + 'px';
+    spawnSparkle(e.clientX, e.clientY);
+  });
+  document.querySelectorAll('a,button,.tear-counter,.photo-frame,.music-player').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('hovered'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('hovered'));
+  });
+
+  /* SPARKLE TRAIL */
+  let lastSpark = 0;
+  const sparkColors = ['#c0697e','#eec8d4','#c9a96e','#f2d4dc'];
+  function spawnSparkle(x, y) {
+    const now = Date.now();
+    if (now - lastSpark < 65) return;
+    lastSpark = now;
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    const sz = 3 + Math.random() * 5;
+    s.style.cssText = 'left:'+(x+(Math.random()-.5)*18)+'px;top:'+(y+(Math.random()-.5)*18)+'px;width:'+sz+'px;height:'+sz+'px;background:'+sparkColors[Math.floor(Math.random()*sparkColors.length)]+';';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 600);
+  }
+
+  /* FLOATING PETALS */
+  const heroEl = document.getElementById('hero');
+  ['🌸','✿','❀','✾'].forEach((shape, i) => {
+    for (let j = 0; j < 3; j++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.textContent = shape;
+      p.style.cssText = 'font-size:'+(10+Math.random()*13)+'px;left:'+Math.random()*100+'%;top:-30px;animation-duration:'+(7+Math.random()*10)+'s;animation-delay:'+(Math.random()*10)+'s;';
+      heroEl.appendChild(p);
+    }
+  });
+
+  /* TYPEWRITER */
+  const phrases = [
+    'the girl with the prettiest eyes and the softest tears',
+    'a crybaby. the best kind.',
+    'softer than she thinks. stronger than she knows.'
+  ];
+  let pi=0, ci=0, del=false, pause=0;
+  const subEl = document.getElementById('heroSub');
+  function typeStep() {
+    const ph = phrases[pi];
+    if (pause > 0) { pause--; setTimeout(typeStep, 60); return; }
+    if (!del && ci <= ph.length) {
+      subEl.innerHTML = ph.slice(0,ci) + '<span class="type-cursor"></span>';
+      ci++;
+      if (ci === ph.length+1) pause = 30;
+      setTimeout(typeStep, ci === ph.length+1 ? 10 : 55);
+    } else if (del && ci >= 0) {
+      subEl.innerHTML = ph.slice(0,ci) + '<span class="type-cursor"></span>';
+      ci--;
+      setTimeout(typeStep, 28);
+    } else if (!del) {
+      del = true; setTimeout(typeStep, 60);
+    } else {
+      del=false; pi=(pi+1)%phrases.length; ci=0; setTimeout(typeStep, 200);
+    }
+  }
+  setTimeout(typeStep, 1600);
+
+  /* SCROLL REVEAL */
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);} });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  /* CONFETTI EASTER EGG */
+  const tearBtn = document.getElementById('tearCounter');
+  const confColors = ['#c0697e','#eec8d4','#c9a96e','#f2d4dc','#e8d5b0','#8c3e52'];
+  tearBtn.addEventListener('click', () => {
+    const r = tearBtn.getBoundingClientRect();
+    const cx = r.left+r.width/2, cy = r.top+r.height/2;
+    for (let i=0;i<44;i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      const a = Math.random()*360, d = 60+Math.random()*130;
+      const tx = Math.cos(a*Math.PI/180)*d, ty = Math.sin(a*Math.PI/180)*d - 80;
+      c.style.cssText = 'left:'+cx+'px;top:'+cy+'px;background:'+confColors[Math.floor(Math.random()*confColors.length)]+';animation-delay:'+Math.random()*0.25+'s;animation-duration:'+(1+Math.random()*0.5)+'s;transform:translate('+tx+'px,'+ty+'px);';
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(), 2200);
+    }
+  });
+
+  /* MUSIC PLAYER */
+  const audio=document.getElementById('audio'), btn=document.getElementById('musicBtn');
+  const playI=document.getElementById('playIcon'), pauseI=document.getElementById('pauseIcon');
+  const bars=document.getElementById('musicBars');
+  let playing=false;
+  btn.addEventListener('click', () => {
+    if (!playing) {
+      audio.play().then(()=>{ playing=true; playI.style.display='none'; pauseI.style.display=''; bars.classList.remove('paused'); }).catch(()=>{});
+    } else {
+      audio.pause(); playing=false; playI.style.display=''; pauseI.style.display='none'; bars.classList.add('paused');
+    }
+  });
+</script>
+</body>
+</html>
